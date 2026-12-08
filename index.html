@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Pantry · MISE</title>
+<meta name="description" content="MISE가 손질해 둔 AI 공략 창고">
+<meta property="og:title" content="The Pantry · MISE">
+<meta property="og:description" content="MISE가 손질해 둔 AI 공략 창고">
+<meta property="og:image" content="https://wonjinstudio-ui.github.io/mise-pantry/g/03/og.png">
+<meta property="og:url" content="https://wonjinstudio-ui.github.io/mise-pantry/">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#151413">
+<link rel="icon" href="assets/mise-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="bar"><a class="home" href="index.html"><img src="assets/mise-mark.svg" alt="" width="26" height="26">
+<span>The Pantry</span></a><a class="ig" href="https://www.instagram.com/mise.ai.lab/">@mise.ai.lab</a></header>
+<main><section class="hero"><img src="assets/mise-wordmark.svg" alt="mise" class="wordmark">
+<h1>The Pantry</h1>
+<p>인스타그램 @mise.ai.lab 공략의 전체 자료를 모아 둔 곳이에요. 모든 공략은 실제로 돌려 본 결과로 만들었어요.</p></section>
+<h2 class="list-title">최신 공략</h2><ul class="guides"><li><a href="g/03/index.html"><span class="no">MISE 03</span><span class="pill">Work</span><strong>100쪽 넘는 PDF, 근거 달린 한 장 요약</strong><em>AI 요약을 그대로 믿지 않아도 되는 4단계. 보고서·계약서·회의록 버전까지.</em><small>기준일 2026-12-08</small></a></li></ul></main>
+<footer><p>MISE가 손질해 둔 AI 공략 창고. 모든 공략은 실제로 돌려 본 결과로 만들고, 30일마다 다시 확인해요.</p>
+<p><a href="https://www.instagram.com/mise.ai.lab/">Instagram @mise.ai.lab</a></p></footer>
+<script>
+document.querySelectorAll('.prompt button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var text = b.parentElement.querySelector('code').innerText;
+    navigator.clipboard.writeText(text).then(function () {
+      b.textContent = '복사됨'; setTimeout(function () { b.textContent = '복사'; }, 1600);
+    });
+  });
+});
+</script>
+</body></html>
