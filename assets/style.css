@@ -72,3 +72,8 @@ td:last-child { min-width: 2.5em; }
 .guides small { font: 500 12px var(--en); color: var(--muted); }
 
 footer { margin-top: 64px; padding-top: 22px; padding-bottom: 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+/* 여러 줄 상자(2026-12-10): 안쪽 문단 여백 없애고 ✓ 옆에 붙게 */
+div.check { margin: 14px 0; font-weight: 500; }
+div.check p { display: inline; margin: 0; }
+.warn p { margin: 0; }
+.warn p + p { margin-top: 8px; }

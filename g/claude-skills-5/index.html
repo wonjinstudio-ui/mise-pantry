@@ -73,9 +73,7 @@
 <p><code>bash
 claude plugin marketplace add JuliusBrussee/caveman &amp;&amp; claude plugin install caveman@caveman</code></p>
 <p>켠 상태 보기는 클로드 코드에서 <code>/caveman status</code>, 끄기는 <code>/caveman off</code>.</p>
-<p>:::warn
-케이브맨의 <strong>Auto</strong>(모델 자동 고르기) 기능은 로그인해서 켜야만 동작하고, 켜면 질문 내용 일부가 케이브맨 서버로 가요(README 'Privacy' 항목). 회사 자료를 다룬다면 Auto는 켜지 마세요.
-:::</p>
+<div class="warn"><p>케이브맨의 <strong>Auto</strong>(모델 자동 고르기) 기능은 로그인해서 켜야만 동작하고, 켜면 질문 내용 일부가 케이브맨 서버로 가요(README 'Privacy' 항목). 회사 자료를 다룬다면 Auto는 켜지 마세요.</p></div>
 <p><strong>2. 아키파이</strong> · <a href="https://github.com/tt-a1i/archify">tt-a1i/archify</a> · Apache-2.0</p>
 <p><code>bash
 npx -y skills@latest add https://archify.si --skill archify --skill archify-pr --agent claude-code --global --copy --yes</code></p>
@@ -93,15 +91,9 @@ npx skills add coreyhaines31/marketingskills -a claude-code</code></p>
 npx skills add OthmanAdi/planning-with-files --skill planning-with-files -g</code></p>
 <p>긴 작업을 시작할 때 쓰면 프로젝트 폴더에 <code>task_plan.md</code> · <code>findings.md</code> · <code>progress.md</code>가 생겨요. 대화를 지운 뒤에도 이 파일로 이어서 해요.</p>
 <h2>깔기 전 안전 점검 3가지</h2>
-<p>:::check
-<strong>원조 저장소인가요?</strong> 이름이 같은 복사본이 많아요. 위 링크(별 수가 많고 먼저 만든 쪽)로 들어가서 설치하세요.
-:::</p>
-<p>:::check
-<strong>무엇을 실행하나요?</strong> 설치 명령어가 다른 주소에서 스크립트를 받아 바로 실행하면(<code>curl … | bash</code>) 그 스크립트를 먼저 열어 보세요. 모르겠으면 클로드에게 "설치하지 말고 이 저장소가 내 컴퓨터에서 무엇을 실행하는지만 알려 줘"라고 물어보세요.
-:::</p>
-<p>:::check
-<strong>최근까지 관리되나요?</strong> 저장소의 마지막 업데이트 날짜와 이슈(Issues)를 봐요. 다섯 개 모두 2026-11 이후에 업데이트됐어요(12-10 확인).
-:::</p>
+<div class="check"><p><strong>원조 저장소인가요?</strong> 이름이 같은 복사본이 많아요. 위 링크(별 수가 많고 먼저 만든 쪽)로 들어가서 설치하세요.</p></div>
+<div class="check"><p><strong>무엇을 실행하나요?</strong> 설치 명령어가 다른 주소에서 스크립트를 받아 바로 실행하면(<code>curl … | bash</code>) 그 스크립트를 먼저 열어 보세요. 모르겠으면 클로드에게 "설치하지 말고 이 저장소가 내 컴퓨터에서 무엇을 실행하는지만 알려 줘"라고 물어보세요.</p></div>
+<div class="check"><p><strong>최근까지 관리되나요?</strong> 저장소의 마지막 업데이트 날짜와 이슈(Issues)를 봐요. 다섯 개 모두 2026-11 이후에 업데이트됐어요(12-10 확인).</p></div>
 <h2>안 맞으면 빼기</h2>
 <ul>
 <li>스킬로 깐 것: <code>npx skills remove [저장소] -g</code> (예: <code>npx skills remove OthmanAdi/planning-with-files -g</code>)</li>
