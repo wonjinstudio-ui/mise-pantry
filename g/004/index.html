@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MISE 004 · AI로 댓글 DM 자동으로 보내는 법</title>
+<meta name="description" content="유료 도구 없이 공식 API로. 클로드 코드에 시키는 4단계, MISE가 실제로 쓰는 방식이에요.">
+<meta property="og:title" content="MISE 004 · AI로 댓글 DM 자동으로 보내는 법">
+<meta property="og:description" content="유료 도구 없이 공식 API로. 클로드 코드에 시키는 4단계, MISE가 실제로 쓰는 방식이에요.">
+<meta property="og:image" content="https://wonjinstudio-ui.github.io/mise-pantry/g/004/og.png">
+<meta property="og:url" content="https://wonjinstudio-ui.github.io/mise-pantry/g/004/">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#151413">
+<link rel="icon" href="../../assets/mise-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="../../assets/style.css">
+</head><body>
+<header class="bar"><a class="home" href="../../index.html"><img src="../../assets/mise-mark.svg" alt="" width="26" height="26">
+<span>The Pantry</span></a><a class="ig" href="https://www.instagram.com/mise.ai.lab/">@mise.ai.lab</a></header>
+<main><article>
+<div class="meta"><span class="no">MISE 004</span><span class="pill">Auto</span></div>
+<h1>AI로 댓글 DM 자동으로 보내는 법</h1>
+<p class="lede">유료 도구 없이 공식 API로. 클로드 코드에 시키는 4단계, MISE가 실제로 쓰는 방식이에요.</p>
+<p class="stamp">기준일 2026-12-09 · 테스트 2026-12-08 · MISE 계정 · 클로드 코드 · 맥 launchd</p>
+<div class="quick"><p><strong>3줄 요약</strong></p>
+<ol>
+<li>인스타에는 <strong>댓글 단 사람에게 DM 한 통</strong>을 보내는 공식 기능(비공개 답장)이 있어요. 댓글 1개당 1번, 댓글 후 7일 안.</li>
+<li>Meta 앱에서 토큰을 받고, <strong>클로드 코드에 조건까지 적어서</strong> 스크립트를 부탁해요.</li>
+<li>다른 계정으로 시험한 뒤, <strong>맥이 3분마다</strong> 돌리게 등록하면 끝이에요.</li>
+</ol>
+<p>아래 프롬프트가 MISE가 실제로 쓰는 스크립트의 조건 그대로예요. <code>[ ]</code> 안만 바꿔 쓰세요.</p></div>
+<div class="prompt"><div class="prompt-head"><span>COPY &amp; PASTE</span><button type="button">복사</button></div><pre><code>내 인스타 게시물에 댓글이 달리면, 그 사람에게 자료 링크를 DM으로 보내는 파이썬 스크립트를 만들어 줘.
+- 인스타 공식 API의 비공개 답장(Private Replies)만 써. 댓글 1개당 DM 1번, 댓글이 달리고 7일 안에만.
+- 게시물 캡션 첫 줄의 <span class="slot">[MISE 001]</span> 같은 번호로 어떤 자료를 보낼지 정하고, 번호별 링크는 <span class="slot">[keywords.json]</span>에 둬.
+- 이미 처리한 댓글은 파일에 기록해서 두 번 보내지 마.
+- 토큰은 .env 파일에서만 읽고, 화면이나 로그에 절대 출력하지 마.
+- 기본은 점검만(보낼 내용만 출력)이고, --send를 붙였을 때만 실제로 보내게 해 줘.
+- 보낼 문구: &quot;<span class="slot">[댓글 감사합니다. 「{제목}」 전체 자료예요.]</span> {링크}&quot;</code></pre></div>
+<h2>전체 순서 한눈에</h2>
+<table>
+<thead>
+<tr>
+<th>순서</th>
+<th>누가</th>
+<th>할 일</th>
+<th>어디서 · 어떻게</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>나</td>
+<td>프로페셔널 계정으로 전환</td>
+<td>인스타 앱 설정 → 계정 유형(무료). 계정은 <strong>공개</strong>여야 해요</td>
+</tr>
+<tr>
+<td>2</td>
+<td>나</td>
+<td>Meta 앱 만들고 토큰 받기</td>
+<td>아래 01번</td>
+</tr>
+<tr>
+<td>3</td>
+<td>AI</td>
+<td>DM 스크립트 만들기</td>
+<td>위 프롬프트</td>
+</tr>
+<tr>
+<td>4</td>
+<td>AI</td>
+<td>점검 → 실제 발송 시험</td>
+<td>다른 계정으로 댓글 달기 · 02번</td>
+</tr>
+<tr>
+<td>5</td>
+<td>AI</td>
+<td>3분마다 자동 실행</td>
+<td>맥 launchd · 03번</td>
+</tr>
+<tr>
+<td>6</td>
+<td>나</td>
+<td>캡션에 안내 한 줄</td>
+<td>“DM이 안 보이면 메시지 요청함을 확인해 주세요”</td>
+</tr>
+</tbody>
+</table>
+<h2>이걸 끝내면 남는 것</h2>
+<p><strong>댓글이 달리면 몇 분 안에 자료 DM이 가는 자동화</strong>예요. MISE 테스트 기록은 이래요.</p>
+<table>
+<thead>
+<tr>
+<th>무엇</th>
+<th>실제 기록</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>테스트 댓글</td>
+<td>2026-12-08 21:08:37 (다른 계정, 내용 “🔥”)</td>
+</tr>
+<tr>
+<td>DM 발송</td>
+<td>2026-12-08 21:10:17 → <strong>1분 40초</strong> 뒤, 받은 쪽에서 도착 확인</td>
+</tr>
+<tr>
+<td>자동 실행</td>
+<td>맥 launchd, 180초 간격, 254번 실행(2026-12-09 12시 기준)</td>
+</tr>
+</tbody>
+</table>
+<p>3분마다 확인하는 방식이라, 댓글이 달린 시점에 따라 최대 3분 정도 걸려요.</p>
+<h2>준비물</h2>
+<ul>
+<li><strong>도구:</strong> 클로드 코드(클로드 유료 요금제. 데스크톱 앱의 Code 탭 또는 터미널)</li>
+<li><strong>계정:</strong> 인스타 프로페셔널 계정(공개) + Meta 개발자 계정(무료, developers.facebook.com)</li>
+<li><strong>컴퓨터:</strong> 맥 한 대. 3분마다 돌리려면 켜져 있어야 해요</li>
+<li><strong>시험용:</strong> 내 다른 인스타 계정 하나(댓글 달아 볼 용도)</li>
+</ul>
+<h2>01. 토큰 받는 순서 (Instagram 로그인 방식)</h2>
+<p>페이스북 페이지가 없어도 되는 방식이에요. 아래는 <strong>Meta 공식 문서(2026-12-09 확인) 기준</strong>이고, 메뉴 이름은 바뀔 수 있어요.
+MISE는 예전에 만들어 둔 <strong>Facebook 로그인 방식</strong> 앱으로 연결해서, 이 화면 순서를 그대로 따라 해 보지는 않았어요. 막히면 화면을 캡처해서 클로드에게 보여 주세요.</p>
+<ol>
+<li>developers.facebook.com → 오른쪽 위 <strong>Create App</strong></li>
+<li>사용 사례(use case)에서 <strong>Other</strong> → <strong>Next</strong></li>
+<li>앱 유형 <strong>Business</strong> → <strong>Next</strong></li>
+<li>앱 이름·연락 이메일 입력 → <strong>Next</strong></li>
+<li>제품 목록에서 <strong>Instagram</strong>의 <strong>Set up</strong> → <strong>API setup with Instagram login</strong>이 생겨요</li>
+<li><strong>Generate access tokens</strong>에서 내 인스타 계정을 추가하고 로그인 → 토큰 생성</li>
+<li>권한은 이 3개: <code>instagram_business_basic</code>, <code>instagram_business_manage_comments</code>, <code>instagram_business_manage_messages</code></li>
+<li>받은 토큰과 내 인스타 계정 ID를 프로젝트 폴더의 <code>.env</code> 파일에만 저장해요</li>
+</ol>
+<div class="prompt"><div class="prompt-head"><span>COPY &amp; PASTE</span><button type="button">복사</button></div><pre><code>인스타 댓글에 DM 자동 답장을 하려고 해. Instagram 로그인 방식(API setup with Instagram login)으로 Meta 앱을 만들고 토큰 받는 순서를 한 단계씩 알려 줘.
+권한은 instagram_business_basic, instagram_business_manage_comments, instagram_business_manage_messages 3개만.
+내가 화면을 캡처해서 보여 주면 다음에 누를 곳을 알려 주고, 토큰은 .env 파일에 저장하는 것까지 도와줘. 토큰은 채팅에 다시 출력하지 마.</code></pre></div>
+<p><strong>알아 둘 것(공식 문서)</strong>
+- 이 방식의 주소는 <code>graph.instagram.com</code>이에요(Facebook 로그인 방식은 <code>graph.facebook.com</code>). 스크립트를 만들 때 클로드에게 어느 방식인지 말해 주세요.
+- 장기 토큰은 <strong>60일</strong> 유효해요. 받은 지 24시간이 지나면 <code>refresh_access_token</code>으로 60일을 다시 늘릴 수 있고, 60일 안에 한 번도 갱신하지 않으면 만료돼요.
+- 내 계정에만 쓰는 앱은 앱 검수 없이 쓸 수 있다고(Standard Access) 안내돼 있지만, 검수가 필요하다고 적힌 문서도 있어요. 앱 대시보드의 접근 수준을 확인하세요.</p>
+<h2>02. 점검하고 시험하기</h2>
+<div class="prompt"><div class="prompt-head"><span>COPY &amp; PASTE</span><button type="button">복사</button></div><pre><code>내 다른 계정으로 <span class="slot">[MISE 001]</span> 게시물에 댓글을 달았어.
+점검 모드로 한 번 돌려서 누구에게 어떤 문구가 갈지 보여 주고, 문제없으면 --send로 실제로 보내 줘.</code></pre></div>
+<ul>
+<li><strong>점검 모드 출력 예(MISE):</strong> <code>예정 {'kind': 'link', 'via': 'comment', 'user': '…', 'keyword': '001'}</code></li>
+<li><code>--send</code>로 보내면 같은 줄이 <code>발송 …</code>으로 바뀌고 기록 파일에 남아요.</li>
+<li>다른 계정의 <strong>메시지 요청함</strong>을 열어 보세요. 팔로워가 아니면 받은 편지함이 아니라 요청함으로 가요.</li>
+</ul>
+<h2>03. 3분마다 자동으로 돌게 (맥)</h2>
+<div class="prompt"><div class="prompt-head"><span>COPY &amp; PASTE</span><button type="button">복사</button></div><pre><code>이 스크립트를 맥이 3분마다 실행하게 launchd(LaunchAgent)로 등록해 줘.
+맥을 다시 켜도 자동으로 시작하고, 실행 기록은 <span class="slot">[data/dm_launchd.log]</span>에 남겨 줘. 끄고 켜는 명령도 알려 줘.</code></pre></div>
+<p>MISE가 쓰는 끄고 켜는 명령이에요(이름은 각자 정한 걸로 바뀌어요).</p>
+<p><code>끄기:      launchctl bootout gui/$(id -u)/lab.mise.dm-reply
+다시 켜기:  launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/lab.mise.dm-reply.plist</code></p>
+<ul>
+<li>클로드 창을 닫아도 돌아요. <strong>맥이 잠들면 멈추고</strong>, 깨어나면 그사이 댓글까지 이어서 처리해요(7일 안이면 괜찮아요).</li>
+<li>윈도라면 “작업 스케줄러로 5분마다 실행하게 등록해 줘”라고 부탁하면 돼요. <strong>MISE는 맥에서만 해 봤어요.</strong></li>
+</ul>
+<h2>04. DM 문구 예시 (MISE가 실제로 보내는 문구)</h2>
+<p>```
+댓글 감사합니다. 「MISE 001 · AI로 보험 약관에서 내 경우만 찾는 법」 전체 자료예요.
+https://wonjinstudio-ui.github.io/mise-pantry/g/001/</p>
+<p>새 공략이 계속 올라와요. 팔로우해 두면 피드에서 먼저 볼 수 있어요.
+```</p>
+<ul>
+<li>비공개 답장은 <strong>한 번만</strong> 보낼 수 있어서, 링크와 팔로우 권유를 한 메시지에 담았어요.</li>
+<li>“약속한 자료”처럼 받는 사람이 부담스러운 말은 빼고, 감사 인사로 시작해요.</li>
+</ul>
+<h2>05. 막혔을 때 체크리스트</h2>
+<table>
+<thead>
+<tr>
+<th>증상</th>
+<th>확인할 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>권한 오류(#10, #200 등)</td>
+<td>권한 3개를 다 받았는지, 토큰을 새로 만든 뒤 .env를 바꿨는지</td>
+</tr>
+<tr>
+<td>갑자기 DM이 안 감</td>
+<td>토큰 만료(60일), 맥이 잠들었는지, 로그 파일의 마지막 기록</td>
+</tr>
+<tr>
+<td>받는 사람이 DM을 못 봄</td>
+<td>메시지 요청함, 상대가 DM을 막아 둔 계정인지</td>
+</tr>
+<tr>
+<td>오래된 댓글에 안 감</td>
+<td>댓글 후 <strong>7일</strong>이 지나면 비공개 답장을 못 보내요</td>
+</tr>
+<tr>
+<td>같은 사람에게 또 보내고 싶음</td>
+<td>댓글 1개당 1번이 규칙이에요. 상대가 답장하면 24시간 동안 더 보낼 수 있어요</td>
+</tr>
+</tbody>
+</table>
+<h2>현실 체크</h2>
+<ul>
+<li><strong>팔로우를 조건으로 걸지 마세요.</strong> “팔로우해야 자료 드려요”는 Meta 정책 위반이에요. 자료는 모두에게, 팔로우는 권하기만 해요.</li>
+<li><strong>DM으로 물건을 팔지 마세요.</strong> Meta 개발자 정책은 인스타 메시지로 디지털 상품을 파는 걸 금지해요. DM에는 무료 자료만.</li>
+<li><strong>실시간(웹훅)은 앱 검수가 필요해요.</strong> 그래서 이 방식은 몇 분마다 확인해요.</li>
+<li><strong>토큰은 절대 남에게 보여 주지 마세요.</strong> 캡처·채팅·깃허브에 올라가지 않게 <code>.env</code>에만 둬요.</li>
+</ul>
+<h2>출처</h2>
+<ul>
+<li>Meta 개발자 문서: Private Replies · Create a Meta app with Instagram · Business Login(장기 토큰 60일·갱신) · Access token reference (2026-12-09 확인)</li>
+<li>Meta Developer Policies 2026-02-03판(인스타 메시지로 디지털 상품 판매 금지)</li>
+<li>MISE 테스트(2026-12-08): 위 기록 표. 스크립트는 클로드 코드로 만든 <code>dm_reply.py</code>(218줄)예요.</li>
+</ul>
+<p class="stamp end">기준일 2026-12-09. 메뉴·요금·기능이 바뀌면 30일 안에 다시 확인해 고쳐요.</p>
+</article></main>
+<footer><p>MISE가 손질해 둔 AI 공략 창고. 모든 공략은 실제로 돌려 본 결과로 만들고, 30일마다 다시 확인해요.</p>
+<p><a href="https://www.instagram.com/mise.ai.lab/">Instagram @mise.ai.lab</a></p></footer>
+<script>
+document.querySelectorAll('.prompt button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var text = b.parentElement.querySelector('code').innerText;
+    navigator.clipboard.writeText(text).then(function () {
+      b.textContent = '복사됨'; setTimeout(function () { b.textContent = '복사'; }, 1600);
+    });
+  });
+});
+</script>
+</body></html>
