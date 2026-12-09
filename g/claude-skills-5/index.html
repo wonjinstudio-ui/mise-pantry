@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>깔면 바로 달라지는 클로드 스킬 5개 · MISE</title>
+<meta name="description" content="토큰 아끼기 · 그림으로 설명 · AI 티 안 나는 디자인 · 마케팅 · 긴 작업 이어 하기. 설치 명령어와 고르는 법, 깔기 전 점검까지.">
+<meta property="og:title" content="깔면 바로 달라지는 클로드 스킬 5개 · MISE">
+<meta property="og:description" content="토큰 아끼기 · 그림으로 설명 · AI 티 안 나는 디자인 · 마케팅 · 긴 작업 이어 하기. 설치 명령어와 고르는 법, 깔기 전 점검까지.">
+<meta property="og:image" content="https://wonjinstudio-ui.github.io/mise-pantry/g/claude-skills-5/og.png">
+<meta property="og:url" content="https://wonjinstudio-ui.github.io/mise-pantry/g/claude-skills-5/">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#151413">
+<link rel="icon" href="../../assets/mise-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="../../assets/style.css">
+</head><body>
+<header class="bar"><a class="home" href="../../index.html"><img src="../../assets/mise-mark.svg" alt="" width="26" height="26">
+<span>The Pantry</span></a><a class="ig" href="https://www.instagram.com/mise.ai.lab/">@mise.ai.lab</a></header>
+<main><article>
+<div class="meta"><span class="pill">Skills</span></div>
+<h1>깔면 바로 달라지는 클로드 스킬 5개</h1>
+<p class="lede">토큰 아끼기 · 그림으로 설명 · AI 티 안 나는 디자인 · 마케팅 · 긴 작업 이어 하기. 설치 명령어와 고르는 법, 깔기 전 점검까지.</p>
+<p class="stamp">기준일 2026-12-10 · 테스트 MISE가 쓰는 2개(마케팅 스킬 · 플래닝 위드 파일즈)는 실제 사용 중, 나머지 3개는 각 저장소 README 기준</p>
+<div class="quick"><p><strong>3줄 요약</strong></p>
+<ol>
+<li>다섯 개를 다 깔 필요 없어요. <strong>지금 하는 일에 맞는 1~2개만</strong> 고르세요(아래 표).</li>
+<li>설치는 <strong>클로드 코드</strong>에서 명령어 한 줄이에요. 데스크톱 앱만 쓰면 Code 탭에서 하면 돼요.</li>
+<li>깔기 전에 <strong>원조 저장소 · 실행하는 것 · 최근 업데이트</strong> 세 가지만 확인하세요.</li>
+</ol></div>
+<h2>나한테 맞는 것 고르기</h2>
+<table>
+<thead>
+<tr>
+<th>이럴 때</th>
+<th>고를 것</th>
+<th>한 줄 설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>한도에 자주 걸린다</td>
+<td>케이브맨 (caveman)</td>
+<td>답은 짧게, 읽는 양도 줄여 토큰을 아껴요</td>
+</tr>
+<tr>
+<td>기획·업무 흐름을 그림으로 보여 줘야 한다</td>
+<td>아키파이 (archify)</td>
+<td>말로 설명하면 다이어그램·한 장 설명 페이지로</td>
+</tr>
+<tr>
+<td>랜딩·소개 페이지를 만든다</td>
+<td>홀마크 (hallmark)</td>
+<td>AI가 만든 티 안 나는 웹페이지 디자인</td>
+</tr>
+<tr>
+<td>카피·SEO·마케팅을 맡기고 싶다</td>
+<td>마케팅 스킬 (marketingskills)</td>
+<td>마케팅 스킬 53개 묶음</td>
+</tr>
+<tr>
+<td>긴 작업이 자꾸 끊긴다</td>
+<td>플래닝 위드 파일즈 (planning-with-files)</td>
+<td>계획·조사·진행을 파일 3개에 남겨 이어서</td>
+</tr>
+</tbody>
+</table>
+<p>별 수는 2026-12-10 깃허브 기준이에요. 케이브맨 125,780 · 아키파이 106,748 · 홀마크 68,875 · 마케팅 스킬 65,376 · 플래닝 위드 파일즈 28,456.</p>
+<h2>설치 명령어</h2>
+<p>모두 각 저장소 README에 적힌 방법이에요. 터미널(또는 클로드 코드)에 한 줄씩 붙여 넣으세요. <code>npx</code>가 필요하면 Node.js부터 설치하세요.</p>
+<p><strong>1. 케이브맨</strong> · <a href="https://github.com/JuliusBrussee/caveman">JuliusBrussee/caveman</a> · Apache-2.0</p>
+<p><code>bash
+claude plugin marketplace add JuliusBrussee/caveman &amp;&amp; claude plugin install caveman@caveman</code></p>
+<p>켠 상태 보기는 클로드 코드에서 <code>/caveman status</code>, 끄기는 <code>/caveman off</code>.</p>
+<p>:::warn
+케이브맨의 <strong>Auto</strong>(모델 자동 고르기) 기능은 로그인해서 켜야만 동작하고, 켜면 질문 내용 일부가 케이브맨 서버로 가요(README 'Privacy' 항목). 회사 자료를 다룬다면 Auto는 켜지 마세요.
+:::</p>
+<p><strong>2. 아키파이</strong> · <a href="https://github.com/tt-a1i/archify">tt-a1i/archify</a> · Apache-2.0</p>
+<p><code>bash
+npx -y skills@latest add https://archify.si --skill archify --skill archify-pr --agent claude-code --global --copy --yes</code></p>
+<p>쓸 때는 "아키파이로 [설명하고 싶은 흐름] 그림으로 그려 줘"처럼 말하면 돼요.</p>
+<p><strong>3. 홀마크</strong> · <a href="https://github.com/Nutlope/hallmark">Nutlope/hallmark</a> · MIT</p>
+<p><code>bash
+npx skills add nutlope/hallmark -g --agent claude-code</code></p>
+<p>쓸 때는 <code>/hallmark [만들 페이지 설명]</code>. 이미 만든 페이지 점검은 <code>/hallmark audit [파일]</code>.</p>
+<p><strong>4. 마케팅 스킬</strong> · <a href="https://github.com/coreyhaines31/marketingskills">coreyhaines31/marketingskills</a> · MIT</p>
+<p><code>bash
+npx skills add coreyhaines31/marketingskills -a claude-code</code></p>
+<p>필요한 것만 깔려면 <code>--skill copywriting</code>처럼 이름을 붙여요. 목록 보기는 <code>--list</code>. 처음엔 <code>product-marketing</code>에 내 제품·고객을 한 번 적어 두면 다른 스킬이 그걸 같이 읽어요.</p>
+<p><strong>5. 플래닝 위드 파일즈</strong> · <a href="https://github.com/OthmanAdi/planning-with-files">OthmanAdi/planning-with-files</a> · MIT</p>
+<p><code>bash
+npx skills add OthmanAdi/planning-with-files --skill planning-with-files -g</code></p>
+<p>긴 작업을 시작할 때 쓰면 프로젝트 폴더에 <code>task_plan.md</code> · <code>findings.md</code> · <code>progress.md</code>가 생겨요. 대화를 지운 뒤에도 이 파일로 이어서 해요.</p>
+<h2>깔기 전 안전 점검 3가지</h2>
+<p>:::check
+<strong>원조 저장소인가요?</strong> 이름이 같은 복사본이 많아요. 위 링크(별 수가 많고 먼저 만든 쪽)로 들어가서 설치하세요.
+:::</p>
+<p>:::check
+<strong>무엇을 실행하나요?</strong> 설치 명령어가 다른 주소에서 스크립트를 받아 바로 실행하면(<code>curl … | bash</code>) 그 스크립트를 먼저 열어 보세요. 모르겠으면 클로드에게 "설치하지 말고 이 저장소가 내 컴퓨터에서 무엇을 실행하는지만 알려 줘"라고 물어보세요.
+:::</p>
+<p>:::check
+<strong>최근까지 관리되나요?</strong> 저장소의 마지막 업데이트 날짜와 이슈(Issues)를 봐요. 다섯 개 모두 2026-11 이후에 업데이트됐어요(12-10 확인).
+:::</p>
+<h2>안 맞으면 빼기</h2>
+<ul>
+<li>스킬로 깐 것: <code>npx skills remove [저장소] -g</code> (예: <code>npx skills remove OthmanAdi/planning-with-files -g</code>)</li>
+<li>플러그인으로 깐 것(케이브맨): 클로드 코드에서 <code>/plugin</code>을 열어 지우거나, README의 <code>npx -y github:JuliusBrussee/caveman -- --uninstall</code></li>
+</ul>
+<p>스킬을 지우면 그 스킬이 만든 파일(예: <code>task_plan.md</code>)은 남아요. 필요 없으면 직접 지우세요.</p>
+<p class="stamp end">기준일 2026-12-10. 메뉴·요금·기능이 바뀌면 30일 안에 다시 확인해 고쳐요.</p>
+</article></main>
+<footer><p>MISE가 손질해 둔 AI 공략 창고. 모든 공략은 실제로 돌려 본 결과로 만들고, 30일마다 다시 확인해요.</p>
+<p><a href="https://www.instagram.com/mise.ai.lab/">Instagram @mise.ai.lab</a></p></footer>
+<script>
+document.querySelectorAll('.prompt button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var text = b.parentElement.querySelector('code').innerText;
+    navigator.clipboard.writeText(text).then(function () {
+      b.textContent = '복사됨'; setTimeout(function () { b.textContent = '복사'; }, 1600);
+    });
+  });
+});
+</script>
+</body></html>
