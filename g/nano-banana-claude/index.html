@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>클로드에서 나노바나나 3 쓰는 법 · MISE</title>
+<meta name="description" content="구글 새 그림 AI를 클로드 코드에 연결하는 순서 · 키 만들 때 알아 둘 것 · 장당 값 · 새 기능 쓰는 법 · 요청 잘 쓰는 법.">
+<meta property="og:title" content="클로드에서 나노바나나 3 쓰는 법 · MISE">
+<meta property="og:description" content="구글 새 그림 AI를 클로드 코드에 연결하는 순서 · 키 만들 때 알아 둘 것 · 장당 값 · 새 기능 쓰는 법 · 요청 잘 쓰는 법.">
+<meta property="og:image" content="https://wonjinstudio-ui.github.io/mise-pantry/g/nano-banana-claude/og.png">
+<meta property="og:url" content="https://wonjinstudio-ui.github.io/mise-pantry/g/nano-banana-claude/">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#151413">
+<link rel="icon" href="../../assets/mise-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="../../assets/style.css">
+</head><body>
+<header class="bar"><a class="home" href="../../index.html"><img src="../../assets/mise-mark.svg" alt="" width="26" height="26">
+<span>The Pantry</span></a><a class="ig" href="https://www.instagram.com/mise.ai.lab/">@mise.ai.lab</a></header>
+<main><article>
+<div class="meta"><span class="pill">Create</span></div>
+<h1>클로드에서 나노바나나 3 쓰는 법</h1>
+<p class="lede">구글 새 그림 AI를 클로드 코드에 연결하는 순서 · 키 만들 때 알아 둘 것 · 장당 값 · 새 기능 쓰는 법 · 요청 잘 쓰는 법.</p>
+<p class="stamp">기준일 2026-12-10 · 테스트 구글 공식 문서 기준(2026-12-10 확인). MISE는 아직 직접 돌려 보지 않았어요.</p>
+<div class="quick"><p><strong>3줄 요약</strong></p>
+<ol>
+<li>클로드에는 나노바나나 3이 <strong>기본으로 들어 있지 않아요</strong>. Gemini API 키를 만들면 클로드 코드가 직접 불러 써요.</li>
+<li>나노바나나 3은 <strong>API 무료 등급이 없어요</strong>. 결제 연결 + 최소 $5 선불이 필요하고, 2K 한 장에 약 $0.05예요.</li>
+<li>새 기능은 <strong>층 나누기 · 투명 배경 · SVG · 최대 8K</strong>. 요청은 바꿀 것 하나만 콕 집어서 써요.</li>
+</ol></div>
+<h2>클로드에서 쓰는 방법 2가지</h2>
+<table>
+<thead>
+<tr>
+<th>방법</th>
+<th>이렇게 써요</th>
+<th>돈은</th>
+<th>이런 분께</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>API 키 직접</strong></td>
+<td>클로드 코드가 구글 API를 바로 불러 그림을 파일로 저장</td>
+<td>쓴 만큼 구글에</td>
+<td>클로드 코드를 쓰고, 여러 장을 자동으로 뽑고 싶을 때</td>
+</tr>
+<tr>
+<td>외부 커넥터</td>
+<td>클로드 설정 → 커넥터에 다른 회사 주소를 추가</td>
+<td>그 회사 크레딧을 따로 구매</td>
+<td>키·결제 설정 없이 대화창에서 바로 쓰고 싶을 때</td>
+</tr>
+</tbody>
+</table>
+<p>구글이 만든 클로드 공식 연동은 아직 없어요(2026-12-10 확인). 외부 커넥터는 회사마다 나노바나나 3을 지원하는지, 값이 얼마인지 먼저 확인하세요. 아래는 <strong>API 키 직접</strong> 기준이에요.</p>
+<h2>1. 키 만들기</h2>
+<ol>
+<li><a href="https://aistudio.google.com/api-keys">Google AI Studio의 API 키 화면</a>에서 <strong>Create API key</strong>를 눌러요. 처음이면 약관에 동의하면 기본 프로젝트와 키가 같이 만들어져요.</li>
+<li>결제 화면(Billing)에서 결제 수단을 연결하고 <strong>최소 $5를 선불 충전</strong>해요. 나노바나나 3은 무료 등급 가격이 '제공 안 함(Not available)'이라 이 단계가 꼭 필요해요.</li>
+<li>키를 프로젝트 폴더의 <code>.env</code> 파일에 한 줄로 넣어요.</li>
+</ol>
+<p><code>bash
+GEMINI_API_KEY=발급받은키</code></p>
+<div class="warn"><p><strong>충전 잔액이 $0이 되면</strong> 그 결제 계정에 묶인 모든 키가 한꺼번에 멈춰요. 키는 비밀번호와 같아요. 캡처·깃허브·대화창에 붙여 넣지 마세요. 만 18세 이상만 쓸 수 있고, 한국은 이용 가능 지역에 들어 있어요.</p></div>
+<h2>2. 클로드 코드에 맡기기</h2>
+<p>클로드 코드를 연 폴더에서 이렇게 말하면 돼요.</p>
+<ul>
+<li>"공식 문서 https://aistudio.google.com/docs/image-generation 을 먼저 읽고, <code>gemini-nano-banana-3</code> 모델로 그림을 만들어 PNG로 저장하는 파이썬 스크립트를 만들어 줘. 키는 <code>.env</code>의 GEMINI_API_KEY에서 읽고 화면에 출력하지 마."</li>
+<li>다음부터는 "세로 4:5, 2K로 [장면 설명] 그려서 assets에 저장해 줘"처럼 말하면 돼요.</li>
+</ul>
+<p>알아 두면 좋은 설정(공식 문서의 이름 그대로):</p>
+<table>
+<thead>
+<tr>
+<th>하고 싶은 것</th>
+<th>설정</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>비율</td>
+<td><code>aspect_ratio</code> (예: <code>"4:5"</code>, <code>"9:16"</code>, <code>"1:1"</code>)</td>
+</tr>
+<tr>
+<td>크기</td>
+<td><code>image_size</code>: <code>"1K"</code>(기본) · <code>"2K"</code> · <code>"4K"</code> · <code>"8K"</code></td>
+</tr>
+<tr>
+<td>투명 배경</td>
+<td><code>background: "transparent"</code> + <code>mime_type: "image/png"</code> (JPEG로 하면 오류)</td>
+</tr>
+<tr>
+<td>층 나누기</td>
+<td>그림 1장 + 나눌 층을 적은 요청 → 3~6장의 PNG(0번은 가려진 곳까지 채운 바탕)</td>
+</tr>
+<tr>
+<td>글자 고치는 SVG</td>
+<td><code>image_config.task: "svg_layering"</code></td>
+</tr>
+</tbody>
+</table>
+<div class="check"><p>투명 배경 · 층 나누기는 <code>v1beta</code> API에서만 돼요. 클로드에게 "v1beta로 해 줘"라고 덧붙이면 돼요. 층 나누기는 오래 걸릴 수 있어 시간 제한을 5분 이상으로 잡아요.</p></div>
+<h2>3. 값 계산</h2>
+<table>
+<thead>
+<tr>
+<th>크기</th>
+<th>한 장</th>
+<th>배치(급하지 않을 때)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1K</td>
+<td>$0.0336</td>
+<td>$0.0168</td>
+</tr>
+<tr>
+<td>2K</td>
+<td>$0.0504</td>
+<td>$0.0252</td>
+</tr>
+<tr>
+<td>4K</td>
+<td>$0.113</td>
+<td>$0.0567</td>
+</tr>
+<tr>
+<td>8K</td>
+<td>$0.3402</td>
+<td>$0.1701</td>
+</tr>
+</tbody>
+</table>
+<p>2026-12-10 Gemini API 가격표 기준이에요. 캐러셀 한 세트에 2K 그림 8장이면 약 $0.4예요. 마음에 안 들어 다시 뽑으면 그만큼 더 나가요. 값은 이전 버전(나노바나나 2.1)과 같아요.</p>
+<h2>4. 요청 잘 쓰는 법</h2>
+<p>구글 공식 문서(이미지 생성 · 모범 사례)에 나온 방법을 정리했어요.</p>
+<ul>
+<li><strong>바꿀 것은 하나만 콕 집어요.</strong> "이 그림에서 [바꿀 것]만 [새 모습]으로 바꿔 줘"처럼 쓰고, 끝에 "나머지는 스타일·조명·구도까지 그대로"를 붙여요.</li>
+<li><strong>장면은 자세할수록 좋아요.</strong> 광각·접사·로우 앵글 같은 카메라 말도 알아들어요.</li>
+<li><strong>'~ 없이' 대신 원하는 장면을 적어요.</strong> "차 없이"보다 "텅 빈 골목"이 잘 돼요.</li>
+<li><strong>투명 배경은 배경 말을 빼요.</strong> '체크무늬', '흰 배경'을 쓰면 회색 칸이나 테두리가 남을 수 있어요. 대상만 설명하고 설정을 <code>transparent</code>로. 유리·연기는 "반투명"이라고 같이 적어요.</li>
+<li><strong>그림 속 글자는 문구부터 정해요.</strong> 넣을 문구를 먼저 확정하고, 글꼴 느낌(굵은 고딕 등)과 디자인을 같이 적어요. 한국어는 잘 되는 언어 목록에 들어 있어요.</li>
+<li><strong>브랜드 색은 HEX 코드로</strong> 적으면 정확해요(예: <code>#E0492B</code>).</li>
+</ul>
+<div class="warn"><p><strong>공식 문서에 적힌 한계</strong>: "4장 그려 줘"처럼 장 수를 정해도 꼭 그만큼 나오진 않아요. 층 나누기는 바탕(0번 층)을 새로 그리기 때문에 건드리지 않은 부분도 조금 바뀔 수 있어요.</p></div>
+<h2>5. 쓰기 전에 알아 둘 것</h2>
+<ul>
+<li>만든 그림에는 모두 보이지 않는 <strong>SynthID 표식</strong>과 C2PA 정보가 들어가요. 인스타에 올릴 땐 'AI 정보' 표시를 켜 두세요.</li>
+<li>구글은 만든 그림의 소유권을 주장하지 않지만, 그 그림을 어떻게 쓰는지는 내 책임이라고 적혀 있어요. 실존 인물·브랜드 로고를 흉내 내지 마세요.</li>
+<li>올리는 사진은 내가 쓸 권리가 있는 것만 넣어요.</li>
+<li>유료 등급에서는 구글이 내 요청과 결과를 제품 개선에 쓰지 않는다고 적혀 있어요.</li>
+</ul>
+<h2>출처</h2>
+<ul>
+<li><a href="https://cloud.google.com/blog/products/ai-machine-learning/announcing-nano-banana-3">Announcing Nano Banana 3 (Google Cloud 블로그, 2026-12-09)</a></li>
+<li><a href="https://aistudio.google.com/docs/models/gemini-nano-banana-3">Nano Banana 3 모델 페이지 (Google AI Studio 문서)</a></li>
+<li><a href="https://aistudio.google.com/docs/image-generation">이미지 생성 문서</a> · <a href="https://aistudio.google.com/docs/pricing">가격표</a> · <a href="https://aistudio.google.com/docs/api-key">API 키</a> · <a href="https://aistudio.google.com/docs/billing">결제</a></li>
+<li><a href="https://deepmind.google/models/nano-banana/nano-banana-3/">Nano Banana 3 (Google DeepMind)</a></li>
+</ul>
+<p class="stamp end">기준일 2026-12-10. 메뉴·요금·기능이 바뀌면 30일 안에 다시 확인해 고쳐요.</p>
+</article></main>
+<footer><p>MISE가 손질해 둔 AI 공략 창고. 모든 공략은 실제로 돌려 본 결과로 만들고, 30일마다 다시 확인해요.</p>
+<p><a href="https://www.instagram.com/mise.ai.lab/">Instagram @mise.ai.lab</a></p></footer>
+<script>
+document.querySelectorAll('.prompt button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var text = b.parentElement.querySelector('code').innerText;
+    navigator.clipboard.writeText(text).then(function () {
+      b.textContent = '복사됨'; setTimeout(function () { b.textContent = '복사'; }, 1600);
+    });
+  });
+});
+</script>
+</body></html>
