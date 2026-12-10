@@ -70,25 +70,25 @@
 <h2>설치 명령어</h2>
 <p>모두 각 저장소 README에 적힌 방법이에요. 터미널(또는 클로드 코드)에 한 줄씩 붙여 넣으세요. <code>npx</code>가 필요하면 Node.js부터 설치하세요.</p>
 <p><strong>1. 케이브맨</strong> · <a href="https://github.com/JuliusBrussee/caveman">JuliusBrussee/caveman</a> · Apache-2.0</p>
-<p><code>bash
-claude plugin marketplace add JuliusBrussee/caveman &amp;&amp; claude plugin install caveman@caveman</code></p>
+<pre><code class="language-bash">claude plugin marketplace add JuliusBrussee/caveman &amp;&amp; claude plugin install caveman@caveman
+</code></pre>
 <p>켠 상태 보기는 클로드 코드에서 <code>/caveman status</code>, 끄기는 <code>/caveman off</code>.</p>
 <div class="warn"><p>케이브맨의 <strong>Auto</strong>(모델 자동 고르기) 기능은 로그인해서 켜야만 동작하고, 켜면 질문 내용 일부가 케이브맨 서버로 가요(README 'Privacy' 항목). 회사 자료를 다룬다면 Auto는 켜지 마세요.</p></div>
 <p><strong>2. 아키파이</strong> · <a href="https://github.com/tt-a1i/archify">tt-a1i/archify</a> · Apache-2.0</p>
-<p><code>bash
-npx -y skills@latest add https://archify.si --skill archify --skill archify-pr --agent claude-code --global --copy --yes</code></p>
+<pre><code class="language-bash">npx -y skills@latest add https://archify.si --skill archify --skill archify-pr --agent claude-code --global --copy --yes
+</code></pre>
 <p>쓸 때는 "아키파이로 [설명하고 싶은 흐름] 그림으로 그려 줘"처럼 말하면 돼요.</p>
 <p><strong>3. 홀마크</strong> · <a href="https://github.com/Nutlope/hallmark">Nutlope/hallmark</a> · MIT</p>
-<p><code>bash
-npx skills add nutlope/hallmark -g --agent claude-code</code></p>
+<pre><code class="language-bash">npx skills add nutlope/hallmark -g --agent claude-code
+</code></pre>
 <p>쓸 때는 <code>/hallmark [만들 페이지 설명]</code>. 이미 만든 페이지 점검은 <code>/hallmark audit [파일]</code>.</p>
 <p><strong>4. 마케팅 스킬</strong> · <a href="https://github.com/coreyhaines31/marketingskills">coreyhaines31/marketingskills</a> · MIT</p>
-<p><code>bash
-npx skills add coreyhaines31/marketingskills -a claude-code</code></p>
+<pre><code class="language-bash">npx skills add coreyhaines31/marketingskills -a claude-code
+</code></pre>
 <p>필요한 것만 깔려면 <code>--skill copywriting</code>처럼 이름을 붙여요. 목록 보기는 <code>--list</code>. 처음엔 <code>product-marketing</code>에 내 제품·고객을 한 번 적어 두면 다른 스킬이 그걸 같이 읽어요.</p>
 <p><strong>5. 플래닝 위드 파일즈</strong> · <a href="https://github.com/OthmanAdi/planning-with-files">OthmanAdi/planning-with-files</a> · MIT</p>
-<p><code>bash
-npx skills add OthmanAdi/planning-with-files --skill planning-with-files -g</code></p>
+<pre><code class="language-bash">npx skills add OthmanAdi/planning-with-files --skill planning-with-files -g
+</code></pre>
 <p>긴 작업을 시작할 때 쓰면 프로젝트 폴더에 <code>task_plan.md</code> · <code>findings.md</code> · <code>progress.md</code>가 생겨요. 대화를 지운 뒤에도 이 파일로 이어서 해요.</p>
 <h2>깔기 전 안전 점검 3가지</h2>
 <div class="check"><p><strong>원조 저장소인가요?</strong> 이름이 같은 복사본이 많아요. 위 링크(별 수가 많고 먼저 만든 쪽)로 들어가서 설치하세요.</p></div>

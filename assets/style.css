@@ -77,3 +77,5 @@ div.check { margin: 14px 0; font-weight: 500; }
 div.check p { display: inline; margin: 0; }
 .warn p { margin: 0; }
 .warn p + p { margin-top: 8px; }
+pre { margin: 14px 0; padding: 14px 16px; background: var(--panel); border: 1px solid var(--panel-line); border-radius: 10px; overflow-x: auto; white-space: pre-wrap; word-break: break-all; }
+pre code { background: none; border: 0; padding: 0; font: 500 14px/1.65 var(--mono); }
