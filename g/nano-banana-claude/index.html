@@ -2,9 +2,9 @@
 <html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>클로드에서 나노바나나 3 쓰는 법 · MISE</title>
-<meta name="description" content="구글 새 그림 AI를 클로드 코드에 연결하는 순서 · 키 만들 때 알아 둘 것 · 장당 값 · 새 기능 쓰는 법 · 요청 잘 쓰는 법.">
+<meta name="description" content="구글 새 그림 AI를 클로드 코드에 연결하는 순서 · 키 만들 때 알아 둘 것 · 장당 값 · 새 기능 설정 · 직접 해 본 결과 · 요청 잘 쓰는 법.">
 <meta property="og:title" content="클로드에서 나노바나나 3 쓰는 법 · MISE">
-<meta property="og:description" content="구글 새 그림 AI를 클로드 코드에 연결하는 순서 · 키 만들 때 알아 둘 것 · 장당 값 · 새 기능 쓰는 법 · 요청 잘 쓰는 법.">
+<meta property="og:description" content="구글 새 그림 AI를 클로드 코드에 연결하는 순서 · 키 만들 때 알아 둘 것 · 장당 값 · 새 기능 설정 · 직접 해 본 결과 · 요청 잘 쓰는 법.">
 <meta property="og:image" content="https://wonjinstudio-ui.github.io/mise-pantry/g/nano-banana-claude/og.png">
 <meta property="og:url" content="https://wonjinstudio-ui.github.io/mise-pantry/g/nano-banana-claude/">
 <meta property="og:type" content="article">
@@ -21,13 +21,13 @@
 <main><article>
 <div class="meta"><span class="pill">Create</span></div>
 <h1>클로드에서 나노바나나 3 쓰는 법</h1>
-<p class="lede">구글 새 그림 AI를 클로드 코드에 연결하는 순서 · 키 만들 때 알아 둘 것 · 장당 값 · 새 기능 쓰는 법 · 요청 잘 쓰는 법.</p>
-<p class="stamp">기준일 2026-12-10 · 테스트 구글 공식 문서 기준(2026-12-10 확인). MISE는 아직 직접 돌려 보지 않았어요.</p>
+<p class="lede">구글 새 그림 AI를 클로드 코드에 연결하는 순서 · 키 만들 때 알아 둘 것 · 장당 값 · 새 기능 설정 · 직접 해 본 결과 · 요청 잘 쓰는 법.</p>
+<p class="stamp">기준일 2026-12-10 · 테스트 MISE가 2026-12-10 클로드 코드에서 직접 돌려 봄(층 나누기·글자 고치기·누끼·4K/8K). 값·설정은 구글 공식 문서 기준</p>
 <div class="quick"><p><strong>3줄 요약</strong></p>
 <ol>
 <li>클로드에는 나노바나나 3이 <strong>기본으로 들어 있지 않아요</strong>. Gemini API 키를 만들면 클로드 코드가 직접 불러 써요.</li>
 <li>나노바나나 3은 <strong>API 무료 등급이 없어요</strong>. 결제 연결 + 최소 $5 선불이 필요하고, 2K 한 장에 약 $0.05예요.</li>
-<li>새 기능은 <strong>층 나누기 · 투명 배경 · SVG · 최대 8K</strong>. 요청은 바꿀 것 하나만 콕 집어서 써요.</li>
+<li>새 기능은 <strong>층 나누기 · 투명 배경 · SVG · 최대 8K</strong>. MISE가 직접 해 본 결과도 아래에 있어요.</li>
 </ol></div>
 <h2>클로드에서 쓰는 방법 2가지</h2>
 <table>
@@ -146,6 +146,43 @@
 <li><strong>브랜드 색은 HEX 코드로</strong> 적으면 정확해요(예: <code>#E0492B</code>).</li>
 </ul>
 <div class="warn"><p><strong>공식 문서에 적힌 한계</strong>: "4장 그려 줘"처럼 장 수를 정해도 꼭 그만큼 나오진 않아요. 층 나누기는 바탕(0번 층)을 새로 그리기 때문에 건드리지 않은 부분도 조금 바뀔 수 있어요.</p></div>
+<h2>MISE가 직접 해 본 결과</h2>
+<p>2026-12-10에 클로드 코드에서 Gemini API로 불러 만들었어요. 인스타 게시물에 쓴 그림이 전부 이렇게 나왔어요.</p>
+<table>
+<thead>
+<tr>
+<th>해 본 것</th>
+<th>요청</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>층 나누기</td>
+<td>골목 사진 + "바탕, 사람, 자전거, 고양이로 나눠 줘"</td>
+<td>4장이 나왔어요. 바탕에서는 사람·자전거가 있던 자리까지 자연스럽게 채워졌어요</td>
+</tr>
+<tr>
+<td>글자만 고치기</td>
+<td>한글 포스터 + "날짜 줄만 12월 27일 오후 3시로, 나머지는 그대로"</td>
+<td>글꼴·크기·배치가 그대로인 채 날짜만 바뀌었어요. 칠판 메뉴판 가격(4,500원 → 3,900원)도 손글씨 느낌 그대로였어요</td>
+</tr>
+<tr>
+<td>누끼</td>
+<td>책상 사진 + "운동화만 투명 배경으로"</td>
+<td>배경 없는 PNG 한 장이 바로 나왔어요</td>
+</tr>
+<tr>
+<td>크게 키우기</td>
+<td>가로 319픽셀 사진 → 8K(7,268픽셀)</td>
+<td>선명해졌지만 얼굴 주름·머리카락은 AI가 새로 그린 거라 원래 사진과 조금 달라요</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>그림값(가격표로 계산): 게시물·릴스용 그림 17번 요청에 약 $1.5. 입력 그림과 '생각' 토큰 값이 따로 붙어 실제 청구액은 조금 더 나올 수 있어요.</li>
+<li>실존 인물 사진은 넣지 않았어요. 가족사진을 키울 때도 얼굴이 바뀔 수 있다는 걸 알고 쓰세요.</li>
+</ul>
 <h2>5. 쓰기 전에 알아 둘 것</h2>
 <ul>
 <li>만든 그림에는 모두 보이지 않는 <strong>SynthID 표식</strong>과 C2PA 정보가 들어가요. 인스타에 올릴 땐 'AI 정보' 표시를 켜 두세요.</li>
